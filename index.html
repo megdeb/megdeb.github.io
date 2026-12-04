@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Megan DeBlois — Threat Intelligence & Agentic AI</title>
+  <meta name="description" content="Megan DeBlois leads product strategy for threat intelligence and agentic AI workflows at Google across Google Threat Intelligence and VirusTotal." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans (soft geometric headings), Inter (clean body), JetBrains Mono (metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            charcoal: '#1A1A1A',
+            slateMuted: '#5C5E64',
+            hairline: '#E6E4DD',
+            cobalt: '#3B66F5',
+            terracotta: '#D96B43',
+            // Warm Dark Mode Tokens
+            nightBg: '#141413',
+            nightCard: '#1D1D1B',
+            nightBorder: '#2C2B28',
+            nightText: '#F2F0EA',
+            nightMuted: '#9E9C95',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle refinements & transitions */
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Editorial link underline animation */
+    .editorial-link {
+      position: relative;
+      text-decoration: none;
+    }
+    .editorial-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1.5px;
+      background-color: currentColor;
+      opacity: 0.35;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .editorial-link:hover::after {
+      opacity: 1;
+    }
+
+    /* Custom scrollbar for reader modal */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(150, 150, 145, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(150, 150, 145, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-charcoal dark:bg-nightBg dark:text-nightText transition-colors duration-200 selection:bg-cobalt/15 selection:text-cobalt dark:selection:bg-cobalt/30 dark:selection:text-blue-200">
+
+  <!-- =====================================================================
+       STICKY MINIMAL NAVIGATION
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-alabaster/85 dark:bg-nightBg/85 border-b border-hairline/70 dark:border-nightBorder/70 transition-colors duration-200">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Left Wordmark -->
+      <a href="#" class="font-display font-semibold text-base sm:text-lg tracking-tight text-charcoal dark:text-nightText hover:opacity-80 transition-opacity">
+        Megan DeBlois
+      </a>
+
+      <!-- Right Links & Controls -->
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <a href="#writing" class="px-2.5 py-1.5 text-sm font-medium text-slateMuted dark:text-nightMuted hover:text-charcoal dark:hover:text-nightText rounded-xl transition-colors">
+          Writing
+        </a>
+        <a href="#projects" class="px-2.5 py-1.5 text-sm font-medium text-slateMuted dark:text-nightMuted hover:text-charcoal dark:hover:text-nightText rounded-xl transition-colors">
+          Projects
+        </a>
+        <a href="#about" class="hidden sm:inline-block px-2.5 py-1.5 text-sm font-medium text-slateMuted dark:text-nightMuted hover:text-charcoal dark:hover:text-nightText rounded-xl transition-colors">
+          About
+        </a>
+
+        <!-- Cmd+K Search Trigger Pill -->
+        <button
+          id="openCmdK"
+          type="button"
+          aria-label="Quick search and navigation"
+          class="ml-1 inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-slateMuted dark:text-nightMuted bg-white dark:bg-nightCard border border-hairline dark:border-nightBorder rounded-full shadow-2xs hover:border-cobalt/50 dark:hover:border-cobalt/50 hover:text-charcoal dark:hover:text-nightText transition-all cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="hidden sm:inline">Search</span>
+          <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-alabaster dark:bg-nightBg border border-hairline dark:border-nightBorder text-slateMuted dark:text-nightMuted">⌘K</kbd>
+        </button>
+
+        <!-- Light / Warm Dark Mode Toggle -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="p-2 rounded-full text-slateMuted dark:text-nightMuted hover:text-charcoal dark:hover:text-nightText hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-24 space-y-20">
+
+    <!-- -------------------------------------------------------------------
+         HERO SECTION
+         ------------------------------------------------------------------- -->
+    <section class="space-y-6">
+      <!-- Subtle Status Pill -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-nightCard border border-hairline dark:border-nightBorder text-xs font-mono text-slateMuted dark:text-nightMuted shadow-2xs">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt opacity-60"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-cobalt"></span>
+        </span>
+        <span>San Diego, CA · Threat Intelligence &amp; Agentic AI</span>
+      </div>
+
+      <!-- Editorial Headline -->
+      <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-[42px] tracking-tight leading-[1.16] text-charcoal dark:text-nightText">
+        Hi, I'm Megan DeBlois.
+      </h1>
+
+      <!-- Bio Copy -->
+      <p class="text-base sm:text-[17px] leading-[1.72] text-slateMuted dark:text-nightMuted max-w-2xl">
+        I lead product strategy for threat intelligence and agentic AI workflows at <span class="text-charcoal dark:text-nightText font-medium">Google</span>, working across <span class="text-charcoal dark:text-nightText font-medium">Google Threat Intelligence</span> and <span class="text-charcoal dark:text-nightText font-medium">VirusTotal</span>. I hold an MSc in Software and Systems Security from the University of Oxford and live in San Diego.
+      </p>
+
+      <!-- Action & Social Links Row -->
+      <div class="pt-1 flex flex-wrap items-center gap-3 text-sm">
+        <a
+          href="https://github.com/megdeb"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-charcoal text-white dark:bg-nightText dark:text-nightBg font-medium hover:opacity-90 transition-opacity shadow-xs"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+          <span>github.com/megdeb</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/megdeblois"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-nightCard border border-hairline dark:border-nightBorder text-charcoal dark:text-nightText font-medium hover:border-cobalt/50 transition-colors"
+        >
+          <svg class="w-4 h-4 text-cobalt" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 1: SELECTED WRITING & NOTES
+         ------------------------------------------------------------------- -->
+    <section id="writing" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline dark:border-nightBorder pb-4">
+        <div>
+          <h2 class="font-display font-semibold text-xl sm:text-2xl tracking-tight text-charcoal dark:text-nightText">
+            Writing &amp; Notes
+          </h2>
+          <p class="text-sm text-slateMuted dark:text-nightMuted mt-1">
+            Essays on security product strategy, threat intelligence, and applied AI.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter articles by category">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Article List -->
+      <div id="articlesList" class="divide-y divide-hairline/70 dark:divide-nightBorder/70">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 2: PROTOTYPES & PROJECTS
+         ------------------------------------------------------------------- -->
+    <section id="projects" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-hairline dark:border-nightBorder pb-4">
+        <h2 class="font-display font-semibold text-xl sm:text-2xl tracking-tight text-charcoal dark:text-nightText">
+          Prototypes &amp; Projects
+        </h2>
+        <p class="text-sm text-slateMuted dark:text-nightMuted mt-1">
+          Hands-on experiments, security tooling wireframes, and public-interest resources.
+        </p>
+      </div>
+
+      <!-- 2-Column Soft Rounded Card Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 3: ABOUT / BACKGROUND SNAPSHOT
+         ------------------------------------------------------------------- -->
+    <section id="about" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-hairline dark:border-nightBorder pb-4">
+        <h2 class="font-display font-semibold text-xl sm:text-2xl tracking-tight text-charcoal dark:text-nightText">
+          Background
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Column 1: Work & Education -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-nightCard border border-hairline dark:border-nightBorder space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cobalt">
+            <span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
+            <span>Work &amp; Education</span>
+          </div>
+          <div class="space-y-3 text-sm leading-relaxed text-slateMuted dark:text-nightMuted">
+            <p>
+              <strong class="font-semibold text-charcoal dark:text-nightText">Google</strong> — Senior Product Manager leading threat intelligence and agentic AI workflows across Google Threat Intelligence and VirusTotal.
+            </p>
+            <p>
+              <strong class="font-semibold text-charcoal dark:text-nightText">University of Oxford</strong> — MSc in Software and Systems Security, Kellogg College.
+            </p>
+          </div>
+        </div>
+
+        <!-- Column 2: Beyond Work -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-nightCard border border-hairline dark:border-nightBorder space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-terracotta">
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+            <span>Beyond Work</span>
+          </div>
+          <p class="text-sm leading-relaxed text-slateMuted dark:text-nightMuted">
+            When offline, you can find me road cycling along the Southern California coast and local San Diego routes, developing creative, from-scratch savory recipes to cook (strictly no baking), or spending time at the beach with my family.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-hairline dark:border-nightBorder py-10">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted dark:text-nightMuted">
+      <div class="flex items-center gap-2 font-mono">
+        <span>© 2026 Megan DeBlois</span>
+        <span>·</span>
+        <span>megan.deblois.com</span>
+      </div>
+      <div class="flex items-center gap-5 font-medium">
+        <a href="https://github.com/megdeb" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-nightText transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/megdeblois" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-nightText transition-colors">LinkedIn</a>
+        <button id="rssNoticeBtn" type="button" class="hover:text-charcoal dark:hover:text-nightText transition-colors cursor-pointer">RSS</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION (Non-blocking feedback for clipboard/RSS)
+       ===================================================================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-2xl bg-charcoal text-white dark:bg-nightText dark:text-nightBg text-xs font-medium shadow-lg"
+  >
+    Copied to clipboard
+  </div>
+
+  <!-- =====================================================================
+       DISTRACTION-FREE ARTICLE READER MODAL
+       ===================================================================== -->
+  <div
+    id="readerModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="readerTitle"
+  >
+    <div class="relative w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl bg-alabaster dark:bg-nightCard border border-hairline dark:border-nightBorder shadow-2xl overflow-hidden">
+      <!-- Reader Top Bar -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-hairline dark:border-nightBorder bg-white/70 dark:bg-nightBg/50">
+        <div class="flex items-center gap-2.5 text-xs font-mono text-slateMuted dark:text-nightMuted">
+          <span id="readerCategory" class="px-2.5 py-0.5 rounded-full bg-cobalt/10 text-cobalt font-medium">Category</span>
+          <span id="readerDate">Date</span>
+          <span id="readerReadTime">· 4 min read</span>
+        </div>
+        <button
+          id="closeReaderBtn"
+          type="button"
+          aria-label="Close article reader"
+          class="p-1.5 rounded-full text-slateMuted hover:text-charcoal dark:text-nightMuted dark:hover:text-nightText hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Reader Scrollable Body -->
+      <article class="p-6 sm:p-9 overflow-y-auto space-y-5">
+        <div id="readerDraftBanner" class="hidden px-4 py-3 rounded-2xl bg-terracotta/10 border border-terracotta/25 text-xs text-terracotta flex items-center justify-between gap-3">
+          <span><strong>Starter Note:</strong> This is sample placeholder prose. Edit the <code>SITE_DATA.articles</code> array in <code>index.html</code> to publish your full post.</span>
+        </div>
+
+        <h1 id="readerTitle" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-charcoal dark:text-nightText leading-snug">
+          Article Title
+        </h1>
+        <p id="readerSubtitle" class="text-base text-slateMuted dark:text-nightMuted leading-relaxed">
+          Article summary
+        </p>
+
+        <hr class="border-hairline dark:border-nightBorder" />
+
+        <div id="readerContent" class="space-y-4 text-[15px] leading-[1.78] text-charcoal/90 dark:text-nightText/90">
+          <!-- Formatted paragraphs injected here -->
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CMD+K / CTRL+K QUICK NAVIGATION & SEARCH MODAL
+       ===================================================================== -->
+  <div
+    id="cmdKModal"
+    class="fixed inset-0 z-50 hidden items-start justify-center pt-[12vh] px-4 bg-black/40 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Quick navigation and search"
+  >
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-nightCard border border-hairline dark:border-nightBorder shadow-2xl overflow-hidden">
+      <!-- Search Input -->
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-hairline dark:border-nightBorder">
+        <svg class="w-4 h-4 text-slateMuted dark:text-nightMuted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="cmdKInput"
+          type="text"
+          placeholder="Search writing, projects, or jump to section..."
+          class="w-full bg-transparent text-sm text-charcoal dark:text-nightText placeholder:text-slateMuted/70 focus:outline-none"
+        />
+        <kbd class="px-2 py-0.5 text-[10px] font-mono rounded bg-alabaster dark:bg-nightBg border border-hairline dark:border-nightBorder text-slateMuted">ESC</kbd>
+      </div>
+
+      <!-- Results List -->
+      <div id="cmdKResults" class="max-h-80 overflow-y-auto p-2 space-y-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       EASY-TO-EDIT CONTENT DATA & APPLICATION LOGIC
+       ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * MEGAN DEBLOIS — SITE CONTENT CONFIGURATION
+     * Edit the arrays below to add, update, or remove articles and projects.
+     * No build step or external JSON files needed!
+     * =========================================================================
+     */
+    const SITE_DATA = {
+      articles: [
+        {
+          id: "agentic-workflows-cti",
+          title: "Designing Agentic Workflows for Threat Intelligence Triage",
+          subtitle: "Architecture patterns for pairing LLMs with structured IOC enrichment and deterministic guardrails.",
+          date: "Nov 2026",
+          readTime: "6 min read",
+          category: "Agentic AI",
+          isDraft: true,
+          content: [
+            "Security operations teams rarely suffer from a lack of telemetry; they suffer from enrichment fatigue. When an analyst pivots across VirusTotal, passive DNS, and internal SIEM logs, most of their cognitive budget is spent assembling context rather than making containment decisions.",
+            "Agentic workflows change the unit of work from manual pivot-by-pivot queries to goal-oriented investigation plans. However, unconstrained LLM loops are poorly suited for high-stakes threat triage where false positives waste incident response hours and hallucinations erode trust.",
+            "The most reliable pattern pairs a reasoning planner with deterministic tool boundaries: every indicator of compromise (IOC) lookup, sandbox detonation check, and WHOIS pivot executes through typed, auditable APIs, while the model synthesizes hypotheses with explicit confidence citations back to raw evidence."
+          ]
+        },
+        {
+          id: "post-merger-product-integration",
+          title: "Post-Merger Product Integration at Scale",
+          subtitle: "Lessons from unifying threat intelligence platforms, workflows, and analyst experiences.",
+          date: "Sep 2026",
+          readTime: "5 min read",
+          category: "Product",
+          isDraft: true,
+          content: [
+            "Combining two mature security products is rarely a UI skinning exercise. Beneath overlapping feature checklists lie deeply held analyst habits, distinct data models, and high-trust API integrations that enterprise customers rely on during active incidents.",
+            "Successful integration starts by mapping user journeys rather than org charts. Identifying where threat hunters, SOC tier-2 analysts, and vulnerability managers naturally hand off context reveals which workflows deserve deep unification versus clean interoperability.",
+            "Equally important is preserving velocity: shipping incremental, high-value cross-platform pivots early builds customer confidence long before a monolithic migration is complete."
+          ]
+        },
+        {
+          id: "evaluating-llm-reliability-secops",
+          title: "Evaluating LLM Reliability in Security Operations",
+          subtitle: "Moving beyond generic benchmarks to measure precision, hallucination risk, and analyst trust.",
+          date: "Jul 2026",
+          readTime: "7 min read",
+          category: "Threat Intel",
+          isDraft: true,
+          content: [
+            "Public reasoning benchmarks tell us very little about whether an AI assistant can accurately attribute a novel malware loader or summarize a 40-page threat actor dossier without inventing C2 infrastructure.",
+            "In security domains, evaluation datasets need adversarial edge cases: benign binaries packed with commercial protectors, sinkholed domains, and conflicting attribution signals. Scoring must separate fluent prose from factual grounding.",
+            "We have found that pairing automated deterministic assertions (verifying every hash, IP, and MITRE ATT&CK technique ID against ground-truth graphs) with structured red-team reviews from senior threat analysts produces the clearest signal on production readiness."
+          ]
+        },
+        {
+          id: "rapid-prototyping-gemini-rag",
+          title: "Notes on Rapid Prototyping with Gemini & RAG",
+          subtitle: "Practical patterns from building automated threat pipelines and retrieval-augmented tools.",
+          date: "May 2026",
+          readTime: "4 min read",
+          category: "Agentic AI",
+          isDraft: true,
+          content: [
+            "When prototyping AI-powered security tools, spending weeks tuning vector embeddings before validating the analyst workflow is a common trap. Long-context models and hybrid structured retrieval often let you test end-to-end usefulness in an afternoon.",
+            "In recent experiments combining open-source threat feeds, VirusTotal enrichment, and Gemini structured outputs, the highest-leverage improvement came from strict schema enforcement—forcing the model to emit actionable JSON triage verdicts alongside concise executive summaries.",
+            "Fast prototypes also surface latency and cost realities early, helping product teams decide which steps belong in real-time interactive triage versus asynchronous background enrichment."
+          ]
+        }
+      ],
+
+      projects: [
+        {
+          title: "stopromancefraud.org",
+          description: "Practical security and family-safety resource guide helping families of romance fraud victims with rapid triage, digital resilience, and device lockdown.",
+          tag: "Family Safety · Security Guide",
+          url: "https://stopromancefraud.org",
+          accent: "terracotta"
+        },
+        {
+          title: "covid19apptracker.org",
+          description: "Public-interest research tracker cataloging global COVID-19 contact-tracing and exposure-notification applications, evaluating their privacy architectures, data governance, and technical trade-offs.",
+          tag: "Privacy · Public Interest Research",
+          url: "https://covid19apptracker.org",
+          accent: "cobalt"
+        },
+        {
+          title: "Automated Threat Intel Pipeline",
+          description: "Colab & Python proof-of-concept integrating AlienVault OTX, VirusTotal enrichment, Gemini analysis, and automated Slack alerts.",
+          tag: "Python · Gemini · VT",
+          url: "https://github.com/megdeb",
+          accent: "cobalt"
+        },
+        {
+          title: "CTI Analyst Ecosystem Wireframe",
+          description: "Interactive mapping of threat intelligence workflows, multi-source enrichment loops, and analyst decision points.",
+          tag: "Product Architecture",
+          url: "https://github.com/megdeb",
+          accent: "terracotta"
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * UI RENDERING & INTERACTIVITY
+     * =========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      // --- State ---
+      let activeCategory = "All";
+
+      // --- Elements ---
+      const categoryFiltersEl = document.getElementById("categoryFilters");
+      const articlesListEl = document.getElementById("articlesList");
+      const projectsGridEl = document.getElementById("projectsGrid");
+      const themeToggleBtn = document.getElementById("themeToggle");
+      const rssNoticeBtn = document.getElementById("rssNoticeBtn");
+      const toastEl = document.getElementById("toast");
+
+      // Reader Modal Elements
+      const readerModal = document.getElementById("readerModal");
+      const closeReaderBtn = document.getElementById("closeReaderBtn");
+      const readerTitle = document.getElementById("readerTitle");
+      const readerSubtitle = document.getElementById("readerSubtitle");
+      const readerCategory = document.getElementById("readerCategory");
+      const readerDate = document.getElementById("readerDate");
+      const readerReadTime = document.getElementById("readerReadTime");
+      const readerDraftBanner = document.getElementById("readerDraftBanner");
+      const readerContent = document.getElementById("readerContent");
+
+      // Cmd+K Modal Elements
+      const cmdKModal = document.getElementById("cmdKModal");
+      const openCmdKBtn = document.getElementById("openCmdK");
+      const cmdKInput = document.getElementById("cmdKInput");
+      const cmdKResults = document.getElementById("cmdKResults");
+
+      // --- Toast Helper ---
+      let toastTimeout;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove("opacity-0", "translate-y-2");
+        toastEl.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add("opacity-0", "translate-y-2");
+          toastEl.classList.remove("opacity-100", "translate-y-0");
+        }, 2400);
+      }
+
+      // --- Theme Management ---
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      });
+
+      // --- RSS Placeholder Feedback ---
+      rssNoticeBtn.addEventListener("click", () => {
+        showToast("RSS feed coming soon — add feed.xml when publishing posts");
+      });
+
+      // --- Render Category Filter Pills ---
+      function renderCategoryFilters() {
+        const categories = ["All", ...new Set(SITE_DATA.articles.map(a => a.category))];
+        categoryFiltersEl.innerHTML = categories.map(cat => {
+          const isActive = cat === activeCategory;
+          const activeClasses = "bg-charcoal text-white dark:bg-nightText dark:text-nightBg border-transparent";
+          const inactiveClasses = "bg-white dark:bg-nightCard text-slateMuted dark:text-nightMuted border-hairline dark:border-nightBorder hover:border-charcoal/30 dark:hover:border-nightText/30";
+          return `
+            <button
+              type="button"
+              data-category="${cat}"
+              class="px-3 py-1 rounded-full text-xs font-medium border transition-all cursor-pointer ${isActive ? activeClasses : inactiveClasses}"
+            >
+              ${cat}
+            </button>
+          `;
+        }).join("");
+
+        categoryFiltersEl.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-category");
+            renderCategoryFilters();
+            renderArticles();
+          });
+        });
+      }
+
+      // --- Render Articles List ---
+      function renderArticles() {
+        const filtered = activeCategory === "All"
+          ? SITE_DATA.articles
+          : SITE_DATA.articles.filter(a => a.category === activeCategory);
+
+        articlesListEl.innerHTML = filtered.map(article => `
+          <article class="group py-5 first:pt-2 last:pb-2">
+            <button
+              type="button"
+              data-article-id="${article.id}"
+              class="w-full text-left flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 cursor-pointer focus:outline-none"
+            >
+              <div class="space-y-1.5 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-semibold text-base sm:text-[17px] text-charcoal dark:text-nightText group-hover:text-cobalt dark:group-hover:text-blue-400 transition-colors">
+                    ${article.title}
+                  </h3>
+                  ${article.isDraft ? `
+                    <span class="px-2 py-0.5 text-[10px] font-mono rounded-full bg-terracotta/10 text-terracotta border border-terracotta/20">
+                      Draft / Starter
+                    </span>
+                  ` : ""}
+                </div>
+                <p class="text-sm text-slateMuted dark:text-nightMuted leading-relaxed">
+                  ${article.subtitle}
+                </p>
+              </div>
+
+              <div class="flex sm:flex-col items-center sm:items-end gap-2 sm:gap-1 shrink-0 text-xs font-mono text-slateMuted dark:text-nightMuted pt-1 sm:pt-0">
+                <span>${article.date}</span>
+                <span class="px-2 py-0.5 rounded-md bg-white dark:bg-nightCard border border-hairline dark:border-nightBorder text-[11px]">
+                  ${article.category}
+                </span>
+              </div>
+            </button>
+          </article>
+        `).join("");
+
+        articlesListEl.querySelectorAll("button[data-article-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-article-id");
+            openReader(id);
+          });
+        });
+      }
+
+      // --- Render Projects Grid ---
+      function renderProjects() {
+        projectsGridEl.innerHTML = SITE_DATA.projects.map(project => {
+          const pillColor = project.accent === "terracotta"
+            ? "text-terracotta bg-terracotta/10"
+            : "text-cobalt bg-cobalt/10";
+          return `
+            <a
+              href="${project.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group p-6 rounded-3xl bg-white dark:bg-nightCard border border-hairline dark:border-nightBorder hover:border-cobalt/40 dark:hover:border-cobalt/40 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-5 shadow-2xs"
+            >
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-display font-semibold text-base text-charcoal dark:text-nightText group-hover:text-cobalt dark:group-hover:text-blue-400 transition-colors">
+                    ${project.title}
+                  </h3>
+                  <svg class="w-4 h-4 text-slateMuted dark:text-nightMuted group-hover:text-cobalt group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M7 17 17 7M7 7h10v10"></path>
+                  </svg>
+                </div>
+                <p class="text-sm text-slateMuted dark:text-nightMuted leading-relaxed">
+                  ${project.description}
+                </p>
+              </div>
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-mono font-medium ${pillColor}">
+                  ${project.tag}
+                </span>
+              </div>
+            </a>
+          `;
+        }).join("");
+      }
+
+      // --- Article Reader Modal ---
+      function openReader(articleId) {
+        const article = SITE_DATA.articles.find(a => a.id === articleId);
+        if (!article) return;
+
+        readerTitle.textContent = article.title;
+        readerSubtitle.textContent = article.subtitle;
+        readerCategory.textContent = article.category;
+        readerDate.textContent = article.date;
+        readerReadTime.textContent = `· ${article.readTime}`;
+        readerDraftBanner.classList.toggle("hidden", !article.isDraft);
+        readerContent.innerHTML = article.content.map(p => `<p>${p}</p>`).join("");
+
+        readerModal.classList.remove("hidden");
+        readerModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeReader() {
+        readerModal.classList.add("hidden");
+        readerModal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+
+      closeReaderBtn.addEventListener("click", closeReader);
+      readerModal.addEventListener("click", (e) => {
+        if (e.target === readerModal) closeReader();
+      });
+
+      // --- Cmd+K Quick Navigation Modal ---
+      function buildCommandItems(query = "") {
+        const q = query.trim().toLowerCase();
+        const items = [
+          ...SITE_DATA.articles.map(a => ({
+            type: "Writing",
+            title: a.title,
+            meta: a.category,
+            action: () => { closeCmdK(); openReader(a.id); }
+          })),
+          ...SITE_DATA.projects.map(p => ({
+            type: "Project",
+            title: p.title,
+            meta: p.tag,
+            action: () => { closeCmdK(); window.open(p.url, "_blank", "noopener"); }
+          })),
+          {
+            type: "Navigate",
+            title: "Jump to Writing & Notes",
+            meta: "#writing",
+            action: () => { closeCmdK(); document.getElementById("writing").scrollIntoView({ behavior: "smooth" }); }
+          },
+          {
+            type: "Navigate",
+            title: "Jump to Prototypes & Projects",
+            meta: "#projects",
+            action: () => { closeCmdK(); document.getElementById("projects").scrollIntoView({ behavior: "smooth" }); }
+          },
+          {
+            type: "Navigate",
+            title: "Jump to Background & About",
+            meta: "#about",
+            action: () => { closeCmdK(); document.getElementById("about").scrollIntoView({ behavior: "smooth" }); }
+          },
+          {
+            type: "Action",
+            title: "Toggle Light / Warm Dark Mode",
+            meta: "Theme",
+            action: () => { themeToggleBtn.click(); closeCmdK(); }
+          }
+        ];
+
+        const filtered = q
+          ? items.filter(i => i.title.toLowerCase().includes(q) || i.type.toLowerCase().includes(q) || i.meta.toLowerCase().includes(q))
+          : items;
+
+        if (filtered.length === 0) {
+          cmdKResults.innerHTML = `<div class="py-8 text-center text-xs text-slateMuted dark:text-nightMuted">No matching items found.</div>`;
+          return;
+        }
+
+        cmdKResults.innerHTML = filtered.map((item, idx) => `
+          <button
+            type="button"
+            data-cmd-idx="${idx}"
+            class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-alabaster dark:hover:bg-nightBg transition-colors cursor-pointer group"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-alabaster dark:bg-nightBg border border-hairline dark:border-nightBorder text-slateMuted dark:text-nightMuted shrink-0">
+                ${item.type}
+              </span>
+              <span class="text-sm font-medium text-charcoal dark:text-nightText truncate group-hover:text-cobalt dark:group-hover:text-blue-400">
+                ${item.title}
+              </span>
+            </div>
+            <span class="text-[11px] font-mono text-slateMuted dark:text-nightMuted shrink-0">
+              ${item.meta}
+            </span>
+          </button>
+        `).join("");
+
+        cmdKResults.querySelectorAll("button[data-cmd-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-cmd-idx"));
+            filtered[idx].action();
+          });
+        });
+      }
+
+      function openCmdK() {
+        cmdKModal.classList.remove("hidden");
+        cmdKModal.classList.add("flex");
+        cmdKInput.value = "";
+        buildCommandItems("");
+        setTimeout(() => cmdKInput.focus(), 20);
+      }
+
+      function closeCmdK() {
+        cmdKModal.classList.add("hidden");
+        cmdKModal.classList.remove("flex");
+      }
+
+      openCmdKBtn.addEventListener("click", openCmdK);
+      cmdKInput.addEventListener("input", (e) => buildCommandItems(e.target.value));
+      cmdKModal.addEventListener("click", (e) => {
+        if (e.target === cmdKModal) closeCmdK();
+      });
+
+      // Global Keyboard Shortcuts (Cmd+K / Ctrl+K & Escape)
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (cmdKModal.classList.contains("hidden")) {
+            openCmdK();
+          } else {
+            closeCmdK();
+          }
+        } else if (e.key === "Escape") {
+          closeCmdK();
+          closeReader();
+        }
+      });
+
+      // Initial Render
+      renderCategoryFilters();
+      renderArticles();
+      renderProjects();
+    });
+  </script>
+</body>
+</html>
